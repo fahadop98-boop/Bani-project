@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BANI CAR RENTAL — Single-File Website
+  University of Hail — Web Development Project
+  ============================================================
+  This one file contains everything the site needs:
+    • HTML  — the content and structure
+    • CSS   — inside the <style> tag in <head>
+    • JS    — inside the <script> tag at the bottom of <body>
+
+  Just double-click this file to open it in your browser.
+  No server, no installation, no build step required.
+  ============================================================
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bani Car Rental | باني لتأجير السيارات</title>
+
+  <!-- ── Google Font (loaded from the web; works offline with system fallback) ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ════════════════════════════════════════════════════════
+       CSS — All styles for the entire website
+       ════════════════════════════════════════════════════════ -->
+  <style>
+    /* ── CSS Custom Properties (variables) ─────────────────────
+       Changing these six values re-themes the whole site.       */
+    :root {
+      --gold:      #c9a84c;   /* Primary brand colour            */
+      --gold-light:#e8c96a;   /* Hover / lighter shade           */
+      --dark:      #0d0d0d;   /* Page background                 */
+      --dark2:     #161616;   /* Card / section background       */
+      --dark3:     #1f1f1f;   /* Input / elevated card           */
+      --text:      #f0ece0;   /* Primary text                    */
+      --text-muted:#8a8070;   /* Secondary / placeholder text    */
+      --border:    #2a2820;   /* Subtle border colour            */
+      --success:   #3ecf6a;   /* Green for "available"           */
+      --danger:    #e05252;   /* Red for "unavailable" / errors  */
+      --radius:    12px;      /* Default border radius           */
+      --shadow:    0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    /* ── Reset & Base ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Arabic language mode: flip font and text direction */
+    body.rtl {
+      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── Utility classes ─────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .hidden     { display: none !important; }
+    .gold       { color: var(--gold); }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0d0d0d;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); }
+    .btn-sm { padding: 8px 18px; font-size: 0.85rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-success { background: rgba(62,207,106,0.15); color: var(--success); }
+    .badge-danger  { background: rgba(224,82,82,0.15);  color: var(--danger);  }
+    .badge-warning { background: rgba(201,168,76,0.15); color: var(--gold);    }
+    .badge-grey    { background: rgba(255,255,255,0.08); color: var(--text-muted); }
+
+    /* ════════════════════════════════════════════════════════════
+       NAVIGATION BAR
+       ════════════════════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo-tagline {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    /* Language toggle button */
+    .lang-btn {
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-btn:hover { background: rgba(201,168,76,0.22); }
+
+    /* Hamburger menu for small screens */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--dark2);
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        gap: 4px;
+      }
+      .nav-hamburger { display: block; }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       HERO SECTION
+       ════════════════════════════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative grid lines in background */
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content {
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       WHY CHOOSE US
+       ════════════════════════════════════════════════════════════ */
+    #why {
+      padding: 100px 0;
+      background: var(--dark2);
+    }
+    .why-header { text-align: center; margin-bottom: 60px; }
+    .why-header .section-subtitle { margin: 0 auto; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .why-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .why-card p  { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ════════════════════════════════════════════════════════════
+       FEATURED VEHICLES
+       ════════════════════════════════════════════════════════════ */
+    #featured {
+      padding: 100px 0;
+    }
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CAR CATALOG
+       ════════════════════════════════════════════════════════════ */
+    #catalog {
+      padding: 100px 0;
+      background: var(--dark2);
+    }
+    .catalog-header { text-align: center; margin-bottom: 48px; }
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .catalog-layout { grid-template-columns: 1fr; }
+    }
+    /* Filter sidebar */
+    .filter-sidebar {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: sticky;
+      top: 88px;
+    }
+    .filter-sidebar h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .filter-group { margin-bottom: 20px; }
+    .filter-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .filter-group select,
+    .filter-group input[type="range"] {
+      width: 100%;
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .filter-group select:focus { border-color: var(--gold); }
+    .filter-group input[type="range"] {
+      padding: 0;
+      accent-color: var(--gold);
+    }
+    .range-value {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    /* Catalog car grid */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── Car Card ──────────────────────────────────────────────
+       Used both in Featured and in the full Catalog grid.       */
+    .car-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .car-card-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+      background: var(--dark2);
+    }
+    .car-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .car-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .car-card-name { font-size: 1rem; font-weight: 700; flex: 1; margin-right: 8px; }
+    .car-card-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .car-card-price span { font-size: 0.7rem; color: var(--text-muted); font-weight: 400; }
+    .car-card-category {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .car-card-specs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .spec-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--dark2);
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .car-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .car-card-actions .btn { flex: 1; justify-content: center; }
+
+    /* ════════════════════════════════════════════════════════════
+       BOOKING SECTION
+       ════════════════════════════════════════════════════════════ */
+    #booking {
+      padding: 100px 0;
+    }
+    .booking-header { text-align: center; margin-bottom: 56px; }
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .booking-layout { grid-template-columns: 1fr; }
+    }
+    /* Booking form card */
+    .booking-form-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--dark3);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--gold); }
+    .form-group input.error,
+    .form-group select.error { border-color: var(--danger); }
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--danger);
+      margin-top: 5px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    /* Booking summary sidebar */
+    .booking-summary {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: sticky;
+      top: 88px;
+    }
+    .booking-summary h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: var(--text-muted); }
+    .summary-total {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      padding: 12px 0;
+    }
+    /* Booking success confirmation screen */
+    .booking-success {
+      text-align: center;
+      padding: 48px 36px;
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: rgba(62,207,106,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 24px;
+    }
+    .success-id {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-family: monospace;
+      font-size: 1rem;
+      color: var(--gold);
+      margin: 16px 0 28px;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       ADMIN SECTION
+       ════════════════════════════════════════════════════════════ */
+    #admin {
+      padding: 100px 0;
+      background: var(--dark2);
+    }
+    /* Login form */
+    .admin-login {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+    }
+    .admin-login h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    .admin-login p  { color: var(--text-muted); margin-bottom: 28px; }
+    .login-error {
+      background: rgba(224,82,82,0.1);
+      border: 1px solid rgba(224,82,82,0.3);
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .login-hint {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    /* Admin panel (shown after login) */
+    .admin-panel { display: none; }
+    .admin-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .admin-topbar h2 { font-size: 1.6rem; font-weight: 800; }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .admin-tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .admin-tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .admin-tab-btn:hover { color: var(--text); }
+    /* Dashboard stat cards */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .stat-card-value { font-size: 2rem; font-weight: 800; color: var(--gold); }
+    .stat-card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    /* Bookings table */
+    .bookings-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      background: var(--dark3);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    body.rtl thead th { text-align: right; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody td { padding: 14px 16px; vertical-align: middle; }
+    .table-actions { display: flex; gap: 8px; }
+    .table-actions button {
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .table-actions button:hover { opacity: 0.8; }
+    .btn-confirm { background: rgba(62,207,106,0.15);  color: var(--success); }
+    .btn-cancel  { background: rgba(224,82,82,0.15);   color: var(--danger);  }
+    .no-data {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px;
+      font-size: 0.9rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 700px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    .footer-brand-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .footer-brand-tagline { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       RESPONSIVE TWEAKS
+       ════════════════════════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      .hero-stats { gap: 24px; }
+      .booking-form-card { padding: 24px; }
+      .admin-login { padding: 28px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       NAVIGATION BAR
+       ════════════════════════════════════════════════════════════ -->
+  <nav>
+    <!-- Logo / brand name -->
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-name">BANI</span>
+      <span class="nav-logo-tagline" data-key="nav.tagline">Premium Car Rental</span>
+    </a>
+
+    <!-- Hamburger button (visible only on small screens) -->
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+
+    <!-- Navigation links + language toggle -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home"     data-key="nav.home">Home</a></li>
+      <li><a href="#catalog"  data-key="nav.catalog">Our Fleet</a></li>
+      <li><a href="#booking"  data-key="nav.booking">Book Now</a></li>
+      <li><a href="#admin"    data-key="nav.admin">Admin</a></li>
+      <li>
+        <!-- Clicking this button switches between Arabic and English -->
+        <button class="lang-btn" id="lang-btn" onclick="toggleLanguage()">
+          <span id="lang-flag">🇸🇦</span>
+          <span id="lang-label">العربية</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       HERO SECTION
+       ════════════════════════════════════════════════════════════ -->
+  <section id="home">
+    <div class="container hero-content">
+      <!-- Small coloured badge above the headline -->
+      <span class="section-label" data-key="hero.badge">Premium Car Rental Service</span>
+
+      <!-- Main headline — the highlighted word changes colour -->
+      <h1 class="hero-title">
+        <span data-key="hero.title">Drive Your</span>
+        <br />
+        <span class="gold" data-key="hero.titleHighlight">Dream Car</span>
+        <br />
+        <span data-key="hero.titleSuffix">Today</span>
+      </h1>
+
+      <p class="hero-subtitle" data-key="hero.subtitle">
+        Discover our premium fleet of vehicles. From elegant sedans to powerful
+        SUVs — your perfect journey starts here.
+      </p>
+
+      <!-- Two call-to-action buttons -->
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-primary">
+          ✦ <span data-key="hero.ctaCatalog">Explore Our Fleet</span>
+        </a>
+        <a href="#booking" class="btn btn-outline">
+          <span data-key="hero.ctaBook">Book Now</span>
+        </a>
+      </div>
+
+      <!-- Stats row — hard-coded numbers for the demo -->
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">50+</div>
+          <div class="hero-stat-label" data-key="hero.stats.cars">Premium Cars</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">2k+</div>
+          <div class="hero-stat-label" data-key="hero.stats.customers">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">8</div>
+          <div class="hero-stat-label" data-key="hero.stats.years">Years Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">12</div>
+          <div class="hero-stat-label" data-key="hero.stats.cities">Cities Covered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       WHY CHOOSE US
+       ════════════════════════════════════════════════════════════ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-header">
+        <span class="section-label" data-key="why.sectionLabel">Why Choose Bani</span>
+        <h2 class="section-title" data-key="why.title">The Premium Rental Experience</h2>
+        <p class="section-subtitle" data-key="why.subtitle">
+          We go beyond just renting cars. We deliver an unmatched experience
+          from first click to final drop-off.
+        </p>
+      </div>
+
+      <!-- Feature cards — rendered by JavaScript below -->
+      <div class="why-grid" id="why-grid"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       FEATURED VEHICLES (top 3 picks)
+       ════════════════════════════════════════════════════════════ -->
+  <section id="featured">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <span class="section-label" data-key="featured.sectionLabel">Our Top Picks</span>
+          <h2 class="section-title" data-key="featured.title">Featured Vehicles</h2>
+          <p class="section-subtitle" data-key="featured.subtitle">
+            Handpicked favourites from our premium fleet.
+          </p>
+        </div>
+        <a href="#catalog" class="btn btn-outline">
+          <span data-key="featured.viewAll">View All Cars</span> →
+        </a>
+      </div>
+
+      <!-- First 3 cars are rendered here by JavaScript -->
+      <div class="cars-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       FULL CAR CATALOG
+       ════════════════════════════════════════════════════════════ -->
+  <section id="catalog">
+    <div class="container">
+      <div class="catalog-header">
+        <span class="section-label" data-key="catalog.title">Our Fleet</span>
+        <h2 class="section-title" data-key="catalog.title">Our Fleet</h2>
+        <p class="section-subtitle" data-key="catalog.subtitle">
+          Browse our full collection of premium vehicles.
+        </p>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- ── Filter Sidebar ────────────────────────────── -->
+        <aside class="filter-sidebar">
+          <h3 data-key="catalog.filters.title">Filter Cars</h3>
+
+          <!-- Category filter -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.category">Category</label>
+            <select id="filter-category" onchange="applyFilters()">
+              <option value="" data-key="catalog.filters.allCategories">All Categories</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+
+          <!-- Transmission filter -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.transmission">Transmission</label>
+            <select id="filter-transmission" onchange="applyFilters()">
+              <option value="" data-key="catalog.filters.allTransmissions">All</option>
+              <option value="automatic" data-key="catalog.filters.automatic">Automatic</option>
+              <option value="manual"    data-key="catalog.filters.manual">Manual</option>
+            </select>
+          </div>
+
+          <!-- Fuel type filter -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.fuel">Fuel Type</label>
+            <select id="filter-fuel" onchange="applyFilters()">
+              <option value=""         data-key="catalog.filters.allFuels">All</option>
+              <option value="petrol"   data-key="catalog.filters.petrol">Petrol</option>
+              <option value="diesel"   data-key="catalog.filters.diesel">Diesel</option>
+              <option value="electric" data-key="catalog.filters.electric">Electric</option>
+              <option value="hybrid"   data-key="catalog.filters.hybrid">Hybrid</option>
+            </select>
+          </div>
+
+          <!-- Price range slider -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.priceRange">Max Price / Day</label>
+            <input type="range" id="filter-price" min="100" max="1000" step="50" value="1000"
+                   oninput="updatePriceLabel(); applyFilters()" />
+            <div class="range-value" id="price-label">SAR 1000</div>
+          </div>
+
+          <!-- Availability filter -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.availability">Availability</label>
+            <select id="filter-availability" onchange="applyFilters()">
+              <option value=""  data-key="catalog.filters.allAvailability">All</option>
+              <option value="available"   data-key="catalog.filters.available">Available</option>
+              <option value="unavailable" data-key="catalog.filters.unavailable">Unavailable</option>
+            </select>
+          </div>
+
+          <!-- Sort control -->
+          <div class="filter-group">
+            <label data-key="catalog.filters.sort">Sort By</label>
+            <select id="filter-sort" onchange="applyFilters()">
+              <option value="priceAsc"  data-key="catalog.filters.sortOptions.priceAsc">Price: Low to High</option>
+              <option value="priceDesc" data-key="catalog.filters.sortOptions.priceDesc">Price: High to Low</option>
+              <option value="nameAsc"   data-key="catalog.filters.sortOptions.nameAsc">Name: A-Z</option>
+            </select>
+          </div>
+
+          <!-- Reset all filters -->
+          <button class="btn btn-outline" style="width:100%"
+                  onclick="resetFilters()" data-key="catalog.filters.reset">
+            Reset Filters
+          </button>
+        </aside>
+
+        <!-- ── Cars Grid ─────────────────────────────────── -->
+        <div>
+          <div class="cars-grid" id="catalog-grid"></div>
+          <!-- Shown when no cars match the current filters -->
+          <div id="no-results" class="no-data hidden" data-key="catalog.noResults">
+            No cars match your filters.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       BOOKING SECTION
+       ════════════════════════════════════════════════════════════ -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-header">
+        <span class="section-label" data-key="booking.title">Book Your Car</span>
+        <h2 class="section-title" data-key="booking.title">Book Your Car</h2>
+        <p class="section-subtitle" data-key="booking.subtitle">
+          Fill in your details to complete the reservation.
+        </p>
+      </div>
+
+      <div class="booking-layout">
+
+        <!-- ── Booking Form ──────────────────────────────── -->
+        <div class="booking-form-card">
+
+          <!-- 1. Success screen (hidden by default, shown after submission) -->
+          <div id="booking-success" class="booking-success hidden">
+            <div class="success-icon">✓</div>
+            <h2 data-key="booking.success.title">Booking Confirmed!</h2>
+            <p style="color:var(--text-muted); margin-top:8px"
+               data-key="booking.success.message">
+              Your reservation has been received. We'll contact you shortly.
+            </p>
+            <div class="success-id" id="success-booking-id"></div>
+            <button class="btn btn-primary" onclick="resetBookingForm()">
+              <span data-key="booking.success.newBooking">Make Another Booking</span>
+            </button>
+          </div>
+
+          <!-- 2. The actual form -->
+          <form id="booking-form" onsubmit="submitBooking(event)">
+
+            <!-- Car selector dropdown -->
+            <div class="form-group">
+              <label data-key="booking.selectCar">Select a Car</label>
+              <select id="book-car" onchange="updateBookingSummary()">
+                <option value="" data-key="booking.chooseCar">— Choose a Car —</option>
+              </select>
+              <div class="form-error hidden" id="err-car" data-key="booking.validation.selectCar">
+                Please select a car.
+              </div>
+            </div>
+
+            <!-- Customer name -->
+            <div class="form-group">
+              <label data-key="booking.form.name">Full Name</label>
+              <input type="text" id="book-name"
+                     data-placeholder-key="booking.form.namePlaceholder"
+                     placeholder="Enter your full name" />
+              <div class="form-error hidden" id="err-name" data-key="booking.validation.name">
+                Full name is required.
+              </div>
+            </div>
+
+            <!-- Two-column row: email + phone -->
+            <div class="form-row">
+              <div class="form-group">
+                <label data-key="booking.form.email">Email Address</label>
+                <input type="email" id="book-email"
+                       data-placeholder-key="booking.form.emailPlaceholder"
+                       placeholder="your@email.com" />
+                <div class="form-error hidden" id="err-email" data-key="booking.validation.email">
+                  A valid email is required.
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-key="booking.form.phone">Phone Number</label>
+                <input type="tel" id="book-phone"
+                       data-placeholder-key="booking.form.phonePlaceholder"
+                       placeholder="+966 5XX XXX XXXX" />
+                <div class="form-error hidden" id="err-phone" data-key="booking.validation.phone">
+                  Phone number is required.
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-column row: pickup date + return date -->
+            <div class="form-row">
+              <div class="form-group">
+                <label data-key="booking.form.pickupDate">Pickup Date</label>
+                <input type="date" id="book-pickup" onchange="updateBookingSummary()" />
+                <div class="form-error hidden" id="err-pickup"
+                     data-key="booking.validation.pickupDate">
+                  Pickup date is required.
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-key="booking.form.returnDate">Return Date</label>
+                <input type="date" id="book-return" onchange="updateBookingSummary()" />
+                <div class="form-error hidden" id="err-return"
+                     data-key="booking.validation.returnDate">
+                  Return date is required.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pickup location -->
+            <div class="form-group">
+              <label data-key="booking.form.pickupLocation">Pickup Location</label>
+              <input type="text" id="book-location"
+                     data-placeholder-key="booking.form.locationPlaceholder"
+                     placeholder="e.g. Riyadh Airport" />
+              <div class="form-error hidden" id="err-location"
+                   data-key="booking.validation.location">
+                Pickup location is required.
+              </div>
+            </div>
+
+            <!-- Date order error (shown when return < pickup) -->
+            <div class="form-error hidden" id="err-dates"
+                 data-key="booking.validation.dateOrder">
+              Return date must be after pickup date.
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center"
+                    id="submit-btn">
+              <span data-key="booking.form.submit">Confirm Booking</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ── Booking Summary Sidebar ───────────────────── -->
+        <div class="booking-summary">
+          <h3 data-key="booking.summary.title">Booking Summary</h3>
+
+          <div class="summary-row">
+            <span class="summary-label" data-key="booking.summary.selected">Selected Car</span>
+            <span id="sum-car">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label" data-key="booking.summary.pricePerDay">Price / Day</span>
+            <span id="sum-price">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label" data-key="booking.summary.duration">Duration</span>
+            <span id="sum-days">—</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span data-key="booking.summary.total">Estimated Total</span>
+            <span id="sum-total">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       ADMIN SECTION
+       ════════════════════════════════════════════════════════════ -->
+  <section id="admin">
+    <div class="container">
+
+      <!-- ── Admin Login Form ──────────────────────────── -->
+      <div class="admin-login" id="admin-login">
+        <div style="font-size:2.5rem; margin-bottom:16px">🔐</div>
+        <h2 data-key="admin.login.title">Admin Portal</h2>
+        <p data-key="admin.login.subtitle">Sign in to manage your fleet.</p>
+
+        <form onsubmit="adminLogin(event)">
+          <div class="form-group" style="text-align:left">
+            <label data-key="admin.login.username">Username</label>
+            <input type="text" id="admin-user" placeholder="admin" />
+          </div>
+          <div class="form-group" style="text-align:left">
+            <label data-key="admin.login.password">Password</label>
+            <input type="password" id="admin-pass" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary"
+                  style="width:100%; justify-content:center">
+            <span data-key="admin.login.submit">Sign In</span>
+          </button>
+          <div class="login-error hidden" id="login-error"
+               data-key="admin.login.error">
+            Invalid credentials. Please try again.
+          </div>
+          <p class="login-hint" data-key="admin.login.hint">Hint: admin / admin123</p>
+        </form>
+      </div>
+
+      <!-- ── Admin Panel (shown after login) ──────────── -->
+      <div class="admin-panel" id="admin-panel">
+        <div class="admin-topbar">
+          <h2>
+            <span data-key="admin.nav.dashboard">Dashboard</span> —
+            <span style="color:var(--gold)">Bani</span>
+          </h2>
+          <button class="btn btn-outline btn-sm" onclick="adminLogout()">
+            <span data-key="admin.nav.logout">Logout</span>
+          </button>
+        </div>
+
+        <!-- Tab navigation -->
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" onclick="showAdminTab('dashboard', this)"
+                  data-key="admin.nav.dashboard">Dashboard</button>
+          <button class="admin-tab-btn" onclick="showAdminTab('bookings', this)"
+                  data-key="admin.nav.bookings">Bookings</button>
+        </div>
+
+        <!-- ── Dashboard Tab ─────────────────────────── -->
+        <div id="tab-dashboard">
+          <!-- Summary stat cards -->
+          <div class="admin-stats" id="admin-stats"></div>
+
+          <h3 style="margin-bottom:16px" data-key="admin.dashboard.recentBookings">
+            Recent Bookings
+          </h3>
+          <!-- The last 5 bookings, same table as the bookings tab -->
+          <div class="bookings-table-wrap">
+            <table>
+              <thead id="bookings-thead-d"></thead>
+              <tbody id="bookings-tbody-d"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── Bookings Tab ───────────────────────────── -->
+        <div id="tab-bookings" class="hidden">
+          <div class="bookings-table-wrap">
+            <table>
+              <thead id="bookings-thead"></thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand column -->
+        <div>
+          <div class="footer-brand-name">BANI</div>
+          <div class="footer-brand-tagline" data-key="footer.tagline">
+            Your journey, our commitment.
+          </div>
+        </div>
+
+        <!-- Quick links column -->
+        <div class="footer-col">
+          <h4 data-key="footer.links">Quick Links</h4>
+          <ul>
+            <li><a href="#home"    data-key="nav.home">Home</a></li>
+            <li><a href="#catalog" data-key="nav.catalog">Our Fleet</a></li>
+            <li><a href="#booking" data-key="nav.booking">Book Now</a></li>
+            <li><a href="#admin"   data-key="nav.admin">Admin</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact column -->
+        <div class="footer-col">
+          <h4 data-key="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="tel:+966112345678" data-key="footer.phone">+966 11 234 5678</a></li>
+            <li><a href="mailto:info@bani-rental.com" data-key="footer.email">info@bani-rental.com</a></li>
+            <li><span data-key="footer.address">Riyadh, Saudi Arabia</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="year"></span> Bani Car Rental. <span data-key="footer.rights">All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       JAVASCRIPT — All application logic
+       ════════════════════════════════════════════════════════════ -->
+  <script>
+    /* ──────────────────────────────────────────────────────────
+       1. DATA — Car fleet and translations
+       ────────────────────────────────────────────────────────── */
+
+    // The car catalogue (same data as the Next.js seedData.ts file).
+    // Each object holds both English and Arabic fields.
+    const CARS = [
+      {
+        id: '1', name: 'Toyota Camry 2024',          nameAr: 'تويوتا كامري 2024',
+        category: 'Sedan',   categoryAr: 'سيدان',
+        price: 150,
+        image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'petrol', seats: 5, year: 2024, available: true,
+        features:   ['Bluetooth','Backup Camera','Cruise Control','Apple CarPlay'],
+        featuresAr: ['بلوتوث','كاميرا خلفية','تحكم بالسرعة','آبل كار بلاي'],
+        description:   'A comfortable and reliable sedan perfect for business or leisure travel.',
+        descriptionAr: 'سيارة سيدان مريحة وموثوقة مثالية للسفر التجاري أو الترفيهي.',
+      },
+      {
+        id: '2', name: 'BMW X5 2024',                nameAr: 'بي إم دبليو X5 2024',
+        category: 'SUV',     categoryAr: 'دفع رباعي',
+        price: 350,
+        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'petrol', seats: 7, year: 2024, available: true,
+        features:   ['Panoramic Roof','Heated Seats','Navigation','Blind Spot Monitor'],
+        featuresAr: ['سقف بانورامي','مقاعد مدفأة','نظام ملاحة','مراقبة النقطة العمياء'],
+        description:   'Luxury SUV with premium features and powerful performance for any terrain.',
+        descriptionAr: 'سيارة دفع رباعي فاخرة بمميزات راقية وأداء قوي لأي تضاريس.',
+      },
+      {
+        id: '3', name: 'Mercedes-Benz C-Class 2024', nameAr: 'مرسيدس بنز C-Class 2024',
+        category: 'Luxury',  categoryAr: 'فاخرة',
+        price: 400,
+        image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'petrol', seats: 5, year: 2024, available: true,
+        features:   ['Leather Seats','Ambient Lighting','Voice Control','Wireless Charging'],
+        featuresAr: ['مقاعد جلدية','إضاءة محيطية','تحكم صوتي','شحن لاسلكي'],
+        description:   'Experience the pinnacle of luxury and refinement in this stunning Mercedes.',
+        descriptionAr: 'استمتع بذروة الفخامة والرقي في هذه المرسيدس الرائعة.',
+      },
+      {
+        id: '4', name: 'Hyundai Tucson 2024',        nameAr: 'هيونداي توسان 2024',
+        category: 'SUV',     categoryAr: 'دفع رباعي',
+        price: 200,
+        image: 'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'hybrid', seats: 5, year: 2024, available: true,
+        features:   ['Hybrid Engine','Smart Cruise','Lane Assist','Remote Start'],
+        featuresAr: ['محرك هجين','كروز ذكي','مساعد المسار','تشغيل عن بعد'],
+        description:   'Efficient hybrid SUV offering the best of comfort and fuel economy.',
+        descriptionAr: 'سيارة دفع رباعي هجينة فعّالة توفر أفضل توازن بين الراحة وكفاءة الوقود.',
+      },
+      {
+        id: '5', name: 'Tesla Model 3 2024',         nameAr: 'تيسلا موديل 3 2024',
+        category: 'Electric', categoryAr: 'كهربائية',
+        price: 300,
+        image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'electric', seats: 5, year: 2024, available: true,
+        features:   ['Autopilot','15" Touchscreen','Over-the-Air Updates','Zero Emissions'],
+        featuresAr: ['قيادة ذاتية','شاشة 15 بوصة','تحديثات لاسلكية','انبعاثات صفرية'],
+        description:   'The future of driving — fully electric with cutting-edge autopilot technology.',
+        descriptionAr: 'مستقبل القيادة — كهربائية بالكامل مع تقنية الطيار الآلي المتطورة.',
+      },
+      {
+        id: '6', name: 'Nissan Patrol 2024',         nameAr: 'نيسان باترول 2024',
+        category: 'SUV',     categoryAr: 'دفع رباعي',
+        price: 450,
+        image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'petrol', seats: 8, year: 2024, available: true,
+        features:   ['4WD System','Captain Seats','Rear Entertainment','Air Suspension'],
+        featuresAr: ['نظام دفع رباعي','مقاعد كابتن','ترفيه خلفي','تعليق هوائي'],
+        description:   'The iconic full-size SUV built for adventure and family travel across any terrain.',
+        descriptionAr: 'سيارة الدفع الرباعي الكاملة الأيقونية المصممة للمغامرة والسفر العائلي.',
+      },
+      {
+        id: '7', name: 'Kia Sportage 2024',          nameAr: 'كيا سبورتاج 2024',
+        category: 'SUV',     categoryAr: 'دفع رباعي',
+        price: 180,
+        image: 'https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'petrol', seats: 5, year: 2024, available: true,
+        features:   ['Dual Panoramic Display','Safe Exit Assist','Highway Drive Assist','Bose Audio'],
+        featuresAr: ['شاشة بانورامية مزدوجة','مساعد الخروج الآمن','مساعد القيادة السريعة','صوت بوز'],
+        description:   'A stylish and practical crossover with a stunning interior and advanced driver aids.',
+        descriptionAr: 'سيارة كروس أوفر أنيقة وعملية بداخلية رائعة ومساعدات قيادة متقدمة.',
+      },
+      {
+        id: '8', name: 'Porsche Cayenne 2024',       nameAr: 'بورش كايان 2024',
+        category: 'Luxury',  categoryAr: 'فاخرة',
+        price: 800,
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop',
+        transmission: 'automatic', fuel: 'hybrid', seats: 5, year: 2024, available: false,
+        features:   ['Sport Chrono Package','Night Vision','Burmester Audio','Active Suspension'],
+        featuresAr: ['حزمة سبورت كرونو','رؤية ليلية','صوت بيرمستر','تعليق نشط'],
+        description:   'The ultimate performance SUV combining Porsche sports-car DNA with luxury.',
+        descriptionAr: 'سيارة الدفع الرباعي الفائقة الأداء التي تجمع بين جينات بورش الرياضية والفخامة.',
+      },
+    ];
+
+    // Bilingual text strings. Accessed by dot-notation keys like "nav.home".
+    // When the user switches language, the page re-reads all [data-key] elements
+    // from whichever language object is currently active.
+    const T = {
+      en: {
+        nav: { home:'Home', catalog:'Our Fleet', booking:'Book Now', admin:'Admin', tagline:'Premium Car Rental' },
+        hero: {
+          badge: 'Premium Car Rental Service',
+          title: 'Drive Your', titleHighlight: 'Dream Car', titleSuffix: 'Today',
+          subtitle: 'Discover our premium fleet of vehicles. From elegant sedans to powerful SUVs — your perfect journey starts here.',
+          ctaCatalog: 'Explore Our Fleet', ctaBook: 'Book Now',
+          stats: { cars:'Premium Cars', customers:'Happy Customers', years:'Years Experience', cities:'Cities Covered' },
+        },
+        why: {
+          sectionLabel: 'Why Choose Bani',
+          title: 'The Premium Rental Experience',
+          subtitle: 'We go beyond just renting cars. We deliver an unmatched experience from first click to final drop-off.',
+          features: [
+            { icon:'🚗', title:'Premium Fleet',      desc:'Hand-picked vehicles serviced to the highest standards.' },
+            { icon:'🕐', title:'24/7 Support',       desc:'Round-the-clock assistance wherever your journey takes you.' },
+            { icon:'💰', title:'Best Prices',        desc:'Transparent pricing with no hidden fees. Ever.' },
+            { icon:'⚡', title:'Easy Booking',       desc:'Book your car in minutes with our streamlined process.' },
+            { icon:'✓',  title:'Free Cancellation',  desc:'Plans change — cancel for free up to 24 hours before pickup.' },
+            { icon:'🛡',  title:'Insured & Safe',     desc:'All vehicles are fully insured for your complete peace of mind.' },
+          ],
+        },
+        featured: { sectionLabel:'Our Top Picks', title:'Featured Vehicles', subtitle:'Handpicked favourites from our premium fleet.', viewAll:'View All Cars' },
+        catalog: {
+          title: 'Our Fleet', subtitle: 'Browse our full collection of premium vehicles.',
+          filters: {
+            title:'Filter Cars', category:'Category', allCategories:'All Categories',
+            transmission:'Transmission', allTransmissions:'All', automatic:'Automatic', manual:'Manual',
+            fuel:'Fuel Type', allFuels:'All', petrol:'Petrol', diesel:'Diesel', electric:'Electric', hybrid:'Hybrid',
+            priceRange:'Max Price / Day', availability:'Availability',
+            allAvailability:'All', available:'Available', unavailable:'Unavailable',
+            reset:'Reset Filters', sort:'Sort By',
+            sortOptions: { priceAsc:'Price: Low to High', priceDesc:'Price: High to Low', nameAsc:'Name: A-Z' },
+          },
+          noResults:'No cars match your filters.',
+        },
+        car: {
+          perDay:'/ day', seats:'Seats', year:'Year', automatic:'Automatic', manual:'Manual',
+          petrol:'Petrol', diesel:'Diesel', electric:'Electric', hybrid:'Hybrid',
+          available:'Available', unavailable:'Unavailable', bookNow:'Book Now', features:'Features',
+        },
+        booking: {
+          title:'Book Your Car', subtitle:'Fill in your details to complete the reservation.',
+          selectCar:'Select a Car', chooseCar:'— Choose a Car —',
+          form: { name:'Full Name', namePlaceholder:'Enter your full name', email:'Email Address',
+                  emailPlaceholder:'your@email.com', phone:'Phone Number', phonePlaceholder:'+966 5XX XXX XXXX',
+                  pickupDate:'Pickup Date', returnDate:'Return Date',
+                  pickupLocation:'Pickup Location', locationPlaceholder:'e.g. Riyadh Airport',
+                  submit:'Confirm Booking', submitting:'Processing…' },
+          summary: { title:'Booking Summary', selected:'Selected Car', pricePerDay:'Price / Day',
+                     duration:'Duration', days:'days', total:'Estimated Total', noCar:'No car selected' },
+          success: { title:'Booking Confirmed!', message:"Your reservation has been received. We'll contact you shortly.",
+                     id:'Booking ID', newBooking:'Make Another Booking' },
+          validation: { selectCar:'Please select a car.', name:'Full name is required.',
+                        email:'A valid email is required.', phone:'Phone number is required.',
+                        pickupDate:'Pickup date is required.', returnDate:'Return date is required.',
+                        dateOrder:'Return date must be after pickup date.', location:'Pickup location is required.' },
+        },
+        admin: {
+          login: { title:'Admin Portal', subtitle:'Sign in to manage your fleet.', username:'Username',
+                   password:'Password', submit:'Sign In', error:'Invalid credentials. Please try again.',
+                   hint:'Hint: admin / admin123' },
+          nav: { dashboard:'Dashboard', fleet:'Fleet', bookings:'Bookings', logout:'Logout' },
+          dashboard: { title:'Dashboard', totalCars:'Total Cars', availableCars:'Available',
+                       totalBookings:'Total Bookings', pendingBookings:'Pending', recentBookings:'Recent Bookings' },
+          bookings: { title:'Rental Requests', id:'ID', customer:'Customer', car:'Car', dates:'Dates',
+                      location:'Location', total:'Total', status:'Status', actions:'Actions',
+                      confirm:'Confirm', cancel:'Cancel', pending:'Pending',
+                      confirmed:'Confirmed', cancelled:'Cancelled', noBookings:'No bookings yet.', days:'days' },
+        },
+        footer: { tagline:"Your journey, our commitment.", links:'Quick Links', contact:'Contact',
+                  rights:'All rights reserved.', phone:'+966 11 234 5678',
+                  email:'info@bani-rental.com', address:'Riyadh, Saudi Arabia' },
+      },
+
+      ar: {
+        nav: { home:'الرئيسية', catalog:'أسطولنا', booking:'احجز الآن', admin:'الإدارة', tagline:'تأجير سيارات مميز' },
+        hero: {
+          badge: 'خدمة تأجير سيارات مميزة',
+          title: 'قُد', titleHighlight: 'سيارة أحلامك', titleSuffix: 'اليوم',
+          subtitle: 'اكتشف أسطولنا المتميز من السيارات. من السيدانات الأنيقة إلى السيارات الرياضية القوية — رحلتك المثالية تبدأ هنا.',
+          ctaCatalog: 'استكشف أسطولنا', ctaBook: 'احجز الآن',
+          stats: { cars:'سيارة مميزة', customers:'عميل سعيد', years:'سنوات خبرة', cities:'مدينة مغطاة' },
+        },
+        why: {
+          sectionLabel: 'لماذا تختار باني',
+          title: 'تجربة إيجار متميزة',
+          subtitle: 'نحن نتجاوز مجرد تأجير السيارات. نقدم تجربة لا مثيل لها من أول نقرة حتى آخر تسليم.',
+          features: [
+            { icon:'🚗', title:'أسطول مميز',       desc:'سيارات مختارة بعناية وصيانتها على أعلى المعايير.' },
+            { icon:'🕐', title:'دعم 24/7',          desc:'مساعدة على مدار الساعة أينما أخذتك رحلتك.' },
+            { icon:'💰', title:'أفضل الأسعار',      desc:'أسعار شفافة بدون رسوم مخفية. دائماً.' },
+            { icon:'⚡', title:'حجز سهل',           desc:'احجز سيارتك في دقائق من خلال عمليتنا المبسطة.' },
+            { icon:'✓',  title:'إلغاء مجاني',       desc:'الخطط تتغير — ألغِ مجاناً حتى 24 ساعة قبل الاستلام.' },
+            { icon:'🛡',  title:'مؤمّن وآمن',        desc:'جميع السيارات مؤمنة بالكامل لراحة بالك التامة.' },
+          ],
+        },
+        featured: { sectionLabel:'أفضل اختياراتنا', title:'السيارات المميزة', subtitle:'أفضل المركبات المختارة من أسطولنا المميز.', viewAll:'عرض جميع السيارات' },
+        catalog: {
+          title: 'أسطولنا', subtitle: 'تصفح مجموعتنا الكاملة من السيارات المميزة.',
+          filters: {
+            title:'تصفية السيارات', category:'الفئة', allCategories:'كل الفئات',
+            transmission:'ناقل الحركة', allTransmissions:'الكل', automatic:'أوتوماتيك', manual:'يدوي',
+            fuel:'نوع الوقود', allFuels:'الكل', petrol:'بنزين', diesel:'ديزل', electric:'كهربائي', hybrid:'هجين',
+            priceRange:'الحد الأقصى للسعر / يوم', availability:'التوفر',
+            allAvailability:'الكل', available:'متاح', unavailable:'غير متاح',
+            reset:'إعادة ضبط', sort:'الترتيب',
+            sortOptions: { priceAsc:'السعر: من الأقل', priceDesc:'السعر: من الأعلى', nameAsc:'الاسم: أ-ي' },
+          },
+          noResults:'لا توجد سيارات تطابق معايير التصفية.',
+        },
+        car: {
+          perDay:'/ يوم', seats:'مقاعد', year:'سنة الصنع', automatic:'أوتوماتيك', manual:'يدوي',
+          petrol:'بنزين', diesel:'ديزل', electric:'كهربائي', hybrid:'هجين',
+          available:'متاح', unavailable:'غير متاح', bookNow:'احجز الآن', features:'المميزات',
+        },
+        booking: {
+          title:'احجز سيارتك', subtitle:'أدخل بياناتك لإتمام الحجز.',
+          selectCar:'اختر السيارة', chooseCar:'— اختر سيارة —',
+          form: { name:'الاسم الكامل', namePlaceholder:'أدخل اسمك الكامل', email:'البريد الإلكتروني',
+                  emailPlaceholder:'your@email.com', phone:'رقم الهاتف', phonePlaceholder:'+966 5XX XXX XXXX',
+                  pickupDate:'تاريخ الاستلام', returnDate:'تاريخ الإرجاع',
+                  pickupLocation:'موقع الاستلام', locationPlaceholder:'مثال: مطار الرياض',
+                  submit:'تأكيد الحجز', submitting:'جاري المعالجة…' },
+          summary: { title:'ملخص الحجز', selected:'السيارة المختارة', pricePerDay:'السعر / يوم',
+                     duration:'المدة', days:'أيام', total:'الإجمالي المقدر', noCar:'لم يتم اختيار سيارة' },
+          success: { title:'تم تأكيد الحجز!', message:'تم استلام حجزك. سنتواصل معك قريباً.',
+                     id:'رقم الحجز', newBooking:'حجز آخر' },
+          validation: { selectCar:'الرجاء اختيار سيارة.', name:'الاسم الكامل مطلوب.',
+                        email:'بريد إلكتروني صحيح مطلوب.', phone:'رقم الهاتف مطلوب.',
+                        pickupDate:'تاريخ الاستلام مطلوب.', returnDate:'تاريخ الإرجاع مطلوب.',
+                        dateOrder:'يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.', location:'موقع الاستلام مطلوب.' },
+        },
+        admin: {
+          login: { title:'بوابة الإدارة', subtitle:'سجّل دخولك لإدارة أسطولك.', username:'اسم المستخدم',
+                   password:'كلمة المرور', submit:'تسجيل الدخول', error:'بيانات غير صحيحة. حاول مرة أخرى.',
+                   hint:'تلميح: admin / admin123' },
+          nav: { dashboard:'لوحة التحكم', fleet:'الأسطول', bookings:'الحجوزات', logout:'تسجيل الخروج' },
+          dashboard: { title:'لوحة التحكم', totalCars:'إجمالي السيارات', availableCars:'المتاحة',
+                       totalBookings:'إجمالي الحجوزات', pendingBookings:'قيد الانتظار', recentBookings:'أحدث الحجوزات' },
+          bookings: { title:'طلبات الإيجار', id:'الرقم', customer:'العميل', car:'السيارة', dates:'التواريخ',
+                      location:'الموقع', total:'الإجمالي', status:'الحالة', actions:'الإجراءات',
+                      confirm:'تأكيد', cancel:'إلغاء', pending:'قيد الانتظار',
+                      confirmed:'مؤكد', cancelled:'ملغي', noBookings:'لا توجد حجوزات بعد.', days:'أيام' },
+        },
+        footer: { tagline:'رحلتك، التزامنا.', links:'روابط سريعة', contact:'تواصل معنا',
+                  rights:'جميع الحقوق محفوظة.', phone:'+966 11 234 5678',
+                  email:'info@bani-rental.com', address:'الرياض، المملكة العربية السعودية' },
+      },
+    };
+
+
+    /* ──────────────────────────────────────────────────────────
+       2. STATE — variables shared across functions
+       ────────────────────────────────────────────────────────── */
+
+    let currentLang = 'en';   // Active language: 'en' or 'ar'
+
+    // Bookings are saved to localStorage so they survive a page refresh.
+    // JSON.parse returns null if the key doesn't exist yet, so we fall back to [].
+    let bookings = JSON.parse(localStorage.getItem('baniBookings') || '[]');
+
+
+    /* ──────────────────────────────────────────────────────────
+       3. LANGUAGE HELPERS
+       ────────────────────────────────────────────────────────── */
+
+    /**
+     * Reads a nested key like "booking.form.name" from the active
+     * translation object and returns its string value.
+     */
+    function t(key) {
+      const parts = key.split('.');
+      let node = T[currentLang];
+      for (const p of parts) {
+        if (node == null) return key;   // key not found — return key itself
+        node = node[p];
+      }
+      return (typeof node === 'string') ? node : key;
+    }
+
+    /**
+     * Switches the page between English and Arabic.
+     * - Toggles the `lang` / `dir` attributes on <html>
+     * - Adds / removes the `rtl` class on <body> (RTL CSS)
+     * - Re-renders text for every element that has a data-key attribute
+     * - Re-renders the car grids so names appear in the correct language
+     */
+    function toggleLanguage() {
+      currentLang = (currentLang === 'en') ? 'ar' : 'en';
+
+      // Update <html> tag for correct browser behaviour
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir  = (currentLang === 'ar') ? 'rtl' : 'ltr';
+      document.body.classList.toggle('rtl', currentLang === 'ar');
+
+      // Update the language button itself
+      document.getElementById('lang-flag').textContent  = (currentLang === 'ar') ? '🇬🇧' : '🇸🇦';
+      document.getElementById('lang-label').textContent = (currentLang === 'ar') ? 'English' : 'العربية';
+
+      // Walk every element that carries a translation key and update its text
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const val = t(el.dataset.key);
+        if (typeof val === 'string') el.textContent = val;
+      });
+
+      // Also update input placeholders (they use a different attribute)
+      document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+        el.placeholder = t(el.dataset.placeholderKey);
+      });
+
+      // Re-render dynamic sections so car names switch language
+      renderFeatured();
+      renderCatalog();
+      populateCarSelector();
+      updateBookingSummary();
+      if (document.getElementById('admin-panel').style.display !== 'none') {
+        renderAdminDashboard();
+        renderBookingsTable('bookings-thead',   'bookings-tbody',   bookings);
+        renderBookingsTable('bookings-thead-d', 'bookings-tbody-d', bookings.slice(-5).reverse());
+      }
+    }
+
+
+    /* ──────────────────────────────────────────────────────────
+       4. CAR CARD BUILDER
+       ────────────────────────────────────────────────────────── */
+
+    /**
+     * Creates the HTML string for a single car card.
+     * `car`          — car data object
+     * `forBooking`   — if true, the "Book Now" button scrolls to the booking
+     *                  form and pre-selects this car
+     */
+    function buildCarCard(car) {
+      const name     = (currentLang === 'ar') ? car.nameAr     : car.name;
+      const category = (currentLang === 'ar') ? car.categoryAr : car.category;
+      const fuel     = t(`car.${car.fuel}`);
+      const trans    = t(`car.${car.transmission}`);
+      const avail    = car.available ? t('car.available') : t('car.unavailable');
+      const badgeCls = car.available ? 'badge-success' : 'badge-danger';
+
+      return `
+        <div class="car-card">
+          <img class="car-card-img"
+               src="${car.image}"
+               alt="${name}"
+               loading="lazy"
+               onerror="this.style.background='#222';this.src=''" />
+
+          <div class="car-card-body">
+            <div class="car-card-top">
+              <div class="car-card-name">${name}</div>
+              <div class="car-card-price">
+                SAR ${car.price}<span> ${t('car.perDay')}</span>
+              </div>
+            </div>
+
+            <div class="car-card-category">${category} · ${car.year}</div>
+
+            <!-- Small spec pills row -->
+            <div class="car-card-specs">
+              <span class="spec-pill">👤 ${car.seats} ${t('car.seats')}</span>
+              <span class="spec-pill">⚙ ${trans}</span>
+              <span class="spec-pill">⛽ ${fuel}</span>
+            </div>
+
+            <!-- Availability badge -->
+            <span class="badge ${badgeCls}">${avail}</span>
+
+            <!-- Action buttons -->
+            <div class="car-card-actions">
+              ${car.available
+                ? `<button class="btn btn-primary btn-sm"
+                           onclick="selectCarAndBook('${car.id}')">
+                     ${t('car.bookNow')}
+                   </button>`
+                : `<button class="btn btn-outline btn-sm" disabled
+                           style="opacity:0.4;cursor:not-allowed">
+                     ${t('car.bookNow')}
+                   </button>`
+              }
+            </div>
+          </div>
+        </div>`;
+    }
+
+
+    /* ──────────────────────────────────────────────────────────
+       5. RENDER FUNCTIONS — build page sections from data
+       ────────────────────────────────────────────────────────── */
+
+    /** Renders the "Why Choose Us" feature cards */
+    function renderWhy() {
+      const features = T[currentLang].why.features;
+      document.getElementById('why-grid').innerHTML = features.map(f => `
+        <div class="why-card">
+          <div class="why-icon">${f.icon}</div>
+          <h3>${f.title}</h3>
+          <p>${f.desc}</p>
+        </div>`).join('');
+    }
+
+    /** Renders the first 3 available cars in the Featured section */
+    function renderFeatured() {
+      const featured = CARS.filter(c => c.available).slice(0, 3);
+      document.getElementById('featured-grid').innerHTML =
+        featured.map(c => buildCarCard(c)).join('');
+    }
+
+    /** Reads the current filter values and renders the matching cars */
+    function renderCatalog() {
+      const cat    = document.getElementById('filter-category').value;
+      const trans  = document.getElementById('filter-transmission').value;
+      const fuel   = document.getElementById('filter-fuel').value;
+      const maxP   = parseInt(document.getElementById('filter-price').value);
+      const avail  = document.getElementById('filter-availability').value;
+      const sort   = document.getElementById('filter-sort').value;
+
+      let filtered = CARS.filter(car => {
+        if (cat   && car.category     !== cat)   return false;
+        if (trans && car.transmission !== trans)  return false;
+        if (fuel  && car.fuel         !== fuel)   return false;
+        if (car.price > maxP)                     return false;
+        if (avail === 'available'   && !car.available) return false;
+        if (avail === 'unavailable' &&  car.available) return false;
+        return true;
+      });
+
+      // Apply the selected sort order
+      filtered.sort((a, b) => {
+        if (sort === 'priceAsc')  return a.price - b.price;
+        if (sort === 'priceDesc') return b.price - a.price;
+        if (sort === 'nameAsc')   return a.name.localeCompare(b.name);
+        return 0;
+      });
+
+      const grid     = document.getElementById('catalog-grid');
+      const noResult = document.getElementById('no-results');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResult.classList.remove('hidden');
+      } else {
+        noResult.classList.add('hidden');
+        grid.innerHTML = filtered.map(c => buildCarCard(c)).join('');
+      }
+    }
+
+    /** Updates the price-range slider's label text */
+    function updatePriceLabel() {
+      const val = document.getElementById('filter-price').value;
+      document.getElementById('price-label').textContent = `SAR ${val}`;
+    }
+
+    /** Resets all catalog filters to their default state */
+    function resetFilters() {
+      document.getElementById('filter-category').value     = '';
+      document.getElementById('filter-transmission').value = '';
+      document.getElementById('filter-fuel').value         = '';
+      document.getElementById('filter-price').value        = 1000;
+      document.getElementById('filter-availability').value = '';
+      document.getElementById('filter-sort').value         = 'priceAsc';
+      updatePriceLabel();
+      renderCatalog();
+    }
+
+    /** Alias — called by the filter controls' oninput/onchange handlers */
+    function applyFilters() { renderCatalog(); }
+
+
+    /* ──────────────────────────────────────────────────────────
+       6. BOOKING FORM LOGIC
+       ────────────────────────────────────────────────────────── */
+
+    /** Fills the car <select> dropdown in the booking form */
+    function populateCarSelector() {
+      const sel = document.getElementById('book-car');
+      const currentVal = sel.value;   // preserve any existing selection
+      sel.innerHTML = `<option value="">${t('booking.chooseCar')}</option>` +
+        CARS
+          .filter(c => c.available)
+          .map(c => {
+            const nm = (currentLang === 'ar') ? c.nameAr : c.name;
+            return `<option value="${c.id}" ${currentVal === c.id ? 'selected' : ''}>${nm} — SAR ${c.price}${t('car.perDay')}</option>`;
+          })
+          .join('');
+    }
+
+    /**
+     * When the user clicks "Book Now" on a car card, jump to the
+     * booking section and pre-select that car in the dropdown.
+     */
+    function selectCarAndBook(carId) {
+      document.getElementById('book-car').value = carId;
+      updateBookingSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * Recalculates the booking summary panel whenever the user
+     * changes the selected car or the dates.
+     */
+    function updateBookingSummary() {
+      const carId    = document.getElementById('book-car').value;
+      const pickup   = document.getElementById('book-pickup').value;
+      const ret      = document.getElementById('book-return').value;
+      const car      = CARS.find(c => c.id === carId);
+
+      const sumCar   = document.getElementById('sum-car');
+      const sumPrice = document.getElementById('sum-price');
+      const sumDays  = document.getElementById('sum-days');
+      const sumTotal = document.getElementById('sum-total');
+
+      if (!car) {
+        sumCar.textContent   = '—';
+        sumPrice.textContent = '—';
+        sumDays.textContent  = '—';
+        sumTotal.textContent = '—';
+        return;
+      }
+
+      sumCar.textContent   = (currentLang === 'ar') ? car.nameAr : car.name;
+      sumPrice.textContent = `SAR ${car.price}`;
+
+      if (pickup && ret) {
+        const days = Math.round(
+          (new Date(ret) - new Date(pickup)) / (1000 * 60 * 60 * 24)
+        );
+        if (days > 0) {
+          sumDays.textContent  = `${days} ${t('booking.summary.days')}`;
+          sumTotal.textContent = `SAR ${days * car.price}`;
+          return;
+        }
+      }
+      sumDays.textContent  = '—';
+      sumTotal.textContent = '—';
+    }
+
+    /**
+     * Validates the booking form and, if valid, saves the booking to
+     * localStorage and shows the success confirmation screen.
+     */
+    function submitBooking(event) {
+      event.preventDefault();   // stop the browser from reloading the page
+
+      // Helper: show or hide an error message below a field
+      const showErr = (id, show) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('hidden', !show);
+      };
+      const markField = (id, isErr) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('error', isErr);
+      };
+
+      const carId    = document.getElementById('book-car').value;
+      const name     = document.getElementById('book-name').value.trim();
+      const email    = document.getElementById('book-email').value.trim();
+      const phone    = document.getElementById('book-phone').value.trim();
+      const pickup   = document.getElementById('book-pickup').value;
+      const ret      = document.getElementById('book-return').value;
+      const location = document.getElementById('book-location').value.trim();
+
+      // Validate each field in turn
+      let valid = true;
+      const v = (condition, errId, fieldId) => {
+        if (!condition) { showErr(errId, true); markField(fieldId, true); valid = false; }
+        else            { showErr(errId, false); markField(fieldId, false); }
+      };
+
+      v(!!carId,                        'err-car',      'book-car');
+      v(name.length > 0,                'err-name',     'book-name');
+      v(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'err-email', 'book-email');
+      v(phone.length > 0,               'err-phone',    'book-phone');
+      v(!!pickup,                       'err-pickup',   'book-pickup');
+      v(!!ret,                          'err-return',   'book-return');
+      v(location.length > 0,            'err-location', 'book-location');
+
+      // Extra check: return date must come after pickup date
+      const dateOk = pickup && ret && new Date(ret) > new Date(pickup);
+      showErr('err-dates', pickup && ret && !dateOk);
+      if (!dateOk && pickup && ret) valid = false;
+
+      if (!valid) return;   // stop here if anything failed
+
+      // All good — build the booking record
+      const car  = CARS.find(c => c.id === carId);
+      const days = Math.round((new Date(ret) - new Date(pickup)) / (1000 * 60 * 60 * 24));
+
+      const booking = {
+        id:              'BK' + Date.now(),   // simple unique ID
+        carId,
+        carName:         car.name,
+        carNameAr:       car.nameAr,
+        customerName:    name,
+        customerEmail:   email,
+        customerPhone:   phone,
+        pickupDate:      pickup,
+        returnDate:      ret,
+        pickupLocation:  location,
+        totalDays:       days,
+        totalPrice:      days * car.price,
+        status:          'pending',
+        createdAt:       new Date().toISOString(),
+      };
+
+      // Save to localStorage so it survives a page refresh
+      bookings.push(booking);
+      localStorage.setItem('baniBookings', JSON.stringify(bookings));
+
+      // Show the success confirmation screen
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+      document.getElementById('success-booking-id').textContent =
+        `${t('booking.success.id')}: ${booking.id}`;
+    }
+
+    /** Resets the form back to its empty state after a successful booking */
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-success').classList.add('hidden');
+      updateBookingSummary();
+    }
+
+
+    /* ──────────────────────────────────────────────────────────
+       7. ADMIN PANEL LOGIC
+       ────────────────────────────────────────────────────────── */
+
+    /** Credentials are hard-coded for the university demo */
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
+
+    function adminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('admin-user').value;
+      const pass = document.getElementById('admin-pass').value;
+
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        // Hide the login form and show the panel
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        renderAdminDashboard();
+        renderBookingsTable('bookings-thead',   'bookings-tbody',   bookings);
+        renderBookingsTable('bookings-thead-d', 'bookings-tbody-d', bookings.slice(-5).reverse());
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      document.getElementById('admin-login').style.display = 'block';
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('admin-user').value = '';
+      document.getElementById('admin-pass').value = '';
+    }
+
+    /** Shows one of the two admin tabs (dashboard or bookings) */
+    function showAdminTab(tab, btn) {
+      document.getElementById('tab-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+      document.getElementById('tab-bookings').classList.toggle('hidden',  tab !== 'bookings');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /** Renders the four summary stat cards at the top of the dashboard */
+    function renderAdminDashboard() {
+      const totalCars     = CARS.length;
+      const availableCars = CARS.filter(c => c.available).length;
+      const totalBookings = bookings.length;
+      const pending       = bookings.filter(b => b.status === 'pending').length;
+
+      document.getElementById('admin-stats').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-card-value">${totalCars}</div>
+          <div class="stat-card-label">${t('admin.dashboard.totalCars')}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value">${availableCars}</div>
+          <div class="stat-card-label">${t('admin.dashboard.availableCars')}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value">${totalBookings}</div>
+          <div class="stat-card-label">${t('admin.dashboard.totalBookings')}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value">${pending}</div>
+          <div class="stat-card-label">${t('admin.dashboard.pendingBookings')}</div>
+        </div>`;
+    }
+
+    /**
+     * Renders a full bookings table into the given thead and tbody elements.
+     * Used for both the Dashboard's recent-bookings preview and the full
+     * Bookings tab.
+     */
+    function renderBookingsTable(theadId, tbodyId, data) {
+      const tk = t;   // shorthand alias
+
+      // Build column header row
+      document.getElementById(theadId).innerHTML = `
+        <tr>
+          <th>${tk('admin.bookings.id')}</th>
+          <th>${tk('admin.bookings.customer')}</th>
+          <th>${tk('admin.bookings.car')}</th>
+          <th>${tk('admin.bookings.dates')}</th>
+          <th>${tk('admin.bookings.total')}</th>
+          <th>${tk('admin.bookings.status')}</th>
+          <th>${tk('admin.bookings.actions')}</th>
+        </tr>`;
+
+      if (data.length === 0) {
+        document.getElementById(tbodyId).innerHTML =
+          `<tr><td colspan="7" class="no-data">${tk('admin.bookings.noBookings')}</td></tr>`;
+        return;
+      }
+
+      // Build one table row per booking
+      document.getElementById(tbodyId).innerHTML = data.map(b => {
+        const carLabel = (currentLang === 'ar') ? b.carNameAr : b.carName;
+
+        // Coloured status badge
+        const statusBadge = {
+          pending:   `<span class="badge badge-warning">${tk('admin.bookings.pending')}</span>`,
+          confirmed: `<span class="badge badge-success">${tk('admin.bookings.confirmed')}</span>`,
+          cancelled: `<span class="badge badge-danger">${tk('admin.bookings.cancelled')}</span>`,
+        }[b.status] || b.status;
+
+        // Confirm / Cancel action buttons (hidden when already in that state)
+        const actions = `
+          <div class="table-actions">
+            ${b.status !== 'confirmed'
+              ? `<button class="btn-confirm"
+                         onclick="updateBookingStatus('${b.id}','confirmed')">
+                   ${tk('admin.bookings.confirm')}
+                 </button>`
+              : ''}
+            ${b.status !== 'cancelled'
+              ? `<button class="btn-cancel"
+                         onclick="updateBookingStatus('${b.id}','cancelled')">
+                   ${tk('admin.bookings.cancel')}
+                 </button>`
+              : ''}
+          </div>`;
+
+        return `
+          <tr>
+            <td style="font-family:monospace;font-size:0.8rem">${b.id}</td>
+            <td>
+              <div style="font-weight:600">${b.customerName}</div>
+              <div style="color:var(--text-muted);font-size:0.8rem">${b.customerEmail}</div>
+            </td>
+            <td>${carLabel}</td>
+            <td>
+              <div>${b.pickupDate}</div>
+              <div style="color:var(--text-muted);font-size:0.8rem">→ ${b.returnDate}</div>
+            </td>
+            <td>
+              <div style="font-weight:700;color:var(--gold)">SAR ${b.totalPrice}</div>
+              <div style="color:var(--text-muted);font-size:0.8rem">
+                ${b.totalDays} ${tk('admin.bookings.days')}
+              </div>
+            </td>
+            <td>${statusBadge}</td>
+            <td>${actions}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    /**
+     * Changes a booking's status and saves the updated array to localStorage.
+     * Then re-renders both tables so the change is immediately visible.
+     */
+    function updateBookingStatus(bookingId, newStatus) {
+      const idx = bookings.findIndex(b => b.id === bookingId);
+      if (idx === -1) return;
+      bookings[idx].status = newStatus;
+      localStorage.setItem('baniBookings', JSON.stringify(bookings));
+      renderAdminDashboard();
+      renderBookingsTable('bookings-thead',   'bookings-tbody',   bookings);
+      renderBookingsTable('bookings-thead-d', 'bookings-tbody-d', bookings.slice(-5).reverse());
+    }
+
+
+    /* ──────────────────────────────────────────────────────────
+       8. NAVIGATION — hamburger menu & active link highlight
+       ────────────────────────────────────────────────────────── */
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // Highlight the nav link for whichever section is in view
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => observer.observe(s));
+
+
+    /* ──────────────────────────────────────────────────────────
+       9. INITIAL PAGE SETUP — run once when the file loads
+       ────────────────────────────────────────────────────────── */
+
+    // Set the copyright year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Set today as the minimum selectable date for the date pickers
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('book-pickup').min = today;
+    document.getElementById('book-return').min = today;
+
+    // Render all dynamic content for the first time
+    renderWhy();
+    renderFeatured();
+    renderCatalog();
+    populateCarSelector();
+    updatePriceLabel();
+  </script>
+
+</body>
+</html>
