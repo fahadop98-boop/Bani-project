@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #1a2744;
+  --color-primary-light: #243460;
+  --color-gold: #c9a227;
+  --color-gold-light: #e8c460;
+  --color-surface: #f8f9fa;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic font support */
+html[lang="ar"] body {
+  font-family: 'Segoe UI', 'Arial', 'Tahoma', sans-serif;
+}
+
+/* RTL-aware flip for icons that indicate direction */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Smooth transitions for language switch */
+.lang-transition {
+  transition: all 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a227;
+  border-radius: 3px;
+}
+
+/* Gold gradient background for hero */
+.hero-gradient {
+  background: linear-gradient(135deg, #1a2744 0%, #243460 50%, #1a2744 100%);
+}
+
+/* Card hover effect */
+.car-card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.car-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Input focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+  border-color: #c9a227;
+}
+
+/* Badge pulse animation */
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
