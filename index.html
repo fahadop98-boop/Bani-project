@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bani | باني — Car Rental</title>
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #1a1a2e;
+      --accent:    #e94560;
+      --accent2:   #0f3460;
+      --surface:   #16213e;
+      --card:      #1f2f54;
+      --text:      #eaeaea;
+      --muted:     #8892a4;
+      --border:    rgba(255,255,255,0.08);
+      --radius:    14px;
+      --shadow:    0 8px 32px rgba(0,0,0,0.35);
+      --font-en:   'Segoe UI', system-ui, sans-serif;
+      --font-ar:   'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--primary);
+      color: var(--text);
+      font-family: var(--font-en);
+      min-height: 100vh;
+      transition: all 0.3s ease;
+    }
+
+    body.ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+    }
+
+    /* ─── Navbar ─── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ─── Language Toggle ─── */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-toggle .globe { font-size: 16px; }
+
+    /* ─── Hero ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent2) 100%);
+      padding: 72px 32px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(233,69,96,0.18) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* ─── Section ─── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── Car Grid ─── */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ─── Car Card ─── */
+    .car-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .car-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      z-index: 2;
+    }
+
+    .car-image-wrap {
+      background: linear-gradient(135deg, #0f1b35, #1a2d55);
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+    }
+
+    .car-body {
+      padding: 18px 20px 20px;
+    }
+
+    .car-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .car-type {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .car-specs {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spec {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .spec-icon { font-size: 14px; }
+
+    .car-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .car-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .car-price small {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .btn-book {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-book:hover { background: #c73652; transform: scale(1.04); }
+    .btn-book:active { transform: scale(0.97); }
+
+    .no-cars {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .no-cars .big-icon { font-size: 56px; margin-bottom: 12px; }
+
+    /* ─── Admin Panel ─── */
+    .admin-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+    }
+
+    .admin-lock {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .lock-icon { font-size: 52px; margin-bottom: 16px; }
+
+    .admin-lock h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .admin-lock p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-field {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus { border-color: var(--accent); }
+    .input-field::placeholder { color: var(--muted); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #c73652; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .admin-panel {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .admin-panel h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) { .admin-grid { grid-template-columns: 1fr; } }
+
+    .admin-grid .input-field { width: 100%; }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    .admin-car-list h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 12px;
+    }
+
+    .admin-car-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .admin-car-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .admin-car-emoji { font-size: 28px; }
+
+    .admin-car-name { font-weight: 700; font-size: 15px; }
+    .admin-car-meta { font-size: 12px; color: var(--muted); }
+
+    .btn-delete {
+      background: rgba(233,69,96,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(233,69,96,0.25);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .btn-delete:hover { background: rgba(233,69,96,0.28); }
+
+    /* ─── Booking Modal ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .modal-title { font-size: 20px; font-weight: 800; }
+    .modal-subtitle { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .btn-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px;
+      transition: color 0.2s;
+    }
+    .btn-close:hover { color: var(--text); }
+
+    .modal-field { margin-bottom: 16px; }
+    .modal-field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .modal-field .input-field { width: 100%; }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .modal-footer .btn-primary { flex: 1; padding: 12px; font-size: 15px; }
+    .modal-footer .btn-secondary { padding: 12px 20px; }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+    .success-msg .check { font-size: 52px; margin-bottom: 10px; }
+    .success-msg h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .success-msg p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Toast ─── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      inset-inline-end: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 320px;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-color: #2ecc71; }
+    .toast.error   { border-color: var(--accent); }
+    .toast-icon { font-size: 18px; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--accent); }
+
+    /* ─── Error state for wrong password ─── */
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%       { transform: translateX(-8px); }
+      40%       { transform: translateX(8px); }
+      60%       { transform: translateX(-6px); }
+      80%       { transform: translateX(6px); }
+    }
+
+    /* ─── Responsive tweaks ─── */
+    @media (max-width: 600px) {
+      nav { padding: 0 18px; }
+      .hero { padding: 52px 18px 44px; }
+      .section { padding: 40px 16px; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navbar ─── -->
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">🚗</div>
+      <div class="logo-text" data-en="Bani" data-ar="باني">Bani</div>
+    </a>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+        <span class="globe">🌐</span>
+        <span id="langLabel">العربية</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero">
+    <div class="hero-eyebrow" data-en="Premium Car Rental" data-ar="تأجير سيارات فاخرة">Premium Car Rental</div>
+    <h1>
+      <span data-en="Your Journey Starts with" data-ar="رحلتك تبدأ مع">Your Journey Starts with</span>
+      <br><em data-en="Bani" data-ar="باني">Bani</em>
+    </h1>
+    <p data-en="Discover a wide selection of vehicles for every occasion. Fast, reliable, and affordable — wherever the road takes you."
+       data-ar="اكتشف مجموعة واسعة من السيارات لكل مناسبة. سريع وموثوق وبأسعار معقولة — أينما أخذتك الطريق.">
+      Discover a wide selection of vehicles for every occasion. Fast, reliable, and affordable — wherever the road takes you.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="carCount">6</div>
+        <div class="stat-label" data-en="Cars Available" data-ar="سيارة متاحة">Cars Available</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label" data-en="Customer Support" data-ar="دعم العملاء">Customer Support</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label" data-en="Satisfaction Rate" data-ar="معدل الرضا">Satisfaction Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Car Gallery ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><span data-en="Our Fleet" data-ar="أسطولنا">Our Fleet</span></div>
+        <div class="section-sub" data-en="Choose the perfect ride for your trip" data-ar="اختر السيارة المثالية لرحلتك">Choose the perfect ride for your trip</div>
+      </div>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+  </div>
+
+  <!-- ─── Booking Modal ─── -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div id="bookingForm">
+        <div class="modal-header">
+          <div>
+            <div class="modal-title" data-en="Book Your Car" data-ar="احجز سيارتك">Book Your Car</div>
+            <div class="modal-subtitle" id="modalCarName">Toyota Camry</div>
+          </div>
+          <button class="btn-close" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-field">
+          <label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+          <input class="input-field" id="bookName" type="text" data-en-placeholder="Enter your full name" data-ar-placeholder="أدخل اسمك الكامل" placeholder="Enter your full name" />
+        </div>
+        <div class="modal-field">
+          <label data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+          <input class="input-field" id="bookPhone" type="tel" data-en-placeholder="e.g. 0501234567" data-ar-placeholder="مثال: 0501234567" placeholder="e.g. 0501234567" />
+        </div>
+        <div class="modal-field">
+          <label data-en="Pickup Date" data-ar="تاريخ الاستلام">Pickup Date</label>
+          <input class="input-field" id="bookDate" type="date" />
+        </div>
+        <div class="modal-field">
+          <label data-en="Return Date" data-ar="تاريخ الإرجاع">Return Date</label>
+          <input class="input-field" id="bookReturn" type="date" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button class="btn-primary" onclick="confirmBooking()" data-en="Confirm Booking" data-ar="تأكيد الحجز">Confirm Booking</button>
+        </div>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div class="check">✅</div>
+        <h3 data-en="Booking Confirmed!" data-ar="تم الحجز بنجاح!">Booking Confirmed!</h3>
+        <p id="successText"></p>
+        <div style="margin-top:24px">
+          <button class="btn-primary" onclick="closeModal()" style="padding:12px 32px" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Admin Section ─── -->
+  <div class="admin-section" id="adminSection">
+    <!-- Lock Screen -->
+    <div class="admin-lock" id="adminLock">
+      <div class="lock-icon">🔐</div>
+      <h2 data-en="Admin Panel" data-ar="لوحة الإدارة">Admin Panel</h2>
+      <p data-en="Enter the password to manage the car listings." data-ar="أدخل كلمة المرور لإدارة قائمة السيارات.">Enter the password to manage the car listings.</p>
+      <div class="input-row" id="passwordRow">
+        <input class="input-field" id="adminPassword" type="password"
+          data-en-placeholder="Enter admin password"
+          data-ar-placeholder="أدخل كلمة المرور"
+          placeholder="Enter admin password"
+          onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <button class="btn-primary" onclick="unlockAdmin()" data-en="Unlock" data-ar="فتح">Unlock</button>
+      </div>
+      <p id="wrongPass" style="color:var(--accent);font-size:13px;margin-top:12px;display:none"
+         data-en="Incorrect password. Try again." data-ar="كلمة المرور غير صحيحة. حاول مرة أخرى.">
+        Incorrect password. Try again.
+      </p>
+    </div>
+
+    <!-- Admin Panel (unlocked) -->
+    <div class="admin-panel" id="adminPanel" style="display:none">
+      <h2>⚙️ <span data-en="Admin Panel" data-ar="لوحة الإدارة">Admin Panel</span></h2>
+
+      <!-- Add Car Form -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:28px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:18px" data-en="➕ Add New Car" data-ar="➕ إضافة سيارة جديدة">➕ Add New Car</div>
+        <div class="admin-grid">
+          <input class="input-field" id="newName" type="text"
+            data-en-placeholder="Car name (e.g. BMW X5)"
+            data-ar-placeholder="اسم السيارة (مثل: BMW X5)"
+            placeholder="Car name (e.g. BMW X5)" />
+          <input class="input-field" id="newType" type="text"
+            data-en-placeholder="Type (e.g. SUV)"
+            data-ar-placeholder="النوع (مثل: SUV)"
+            placeholder="Type (e.g. SUV)" />
+          <input class="input-field" id="newPrice" type="number" min="1"
+            data-en-placeholder="Price per day (SAR)"
+            data-ar-placeholder="السعر اليومي (ريال)"
+            placeholder="Price per day (SAR)" />
+          <input class="input-field" id="newSeats" type="number" min="1" max="12"
+            data-en-placeholder="Seats (e.g. 5)"
+            data-ar-placeholder="المقاعد (مثل: 5)"
+            placeholder="Seats (e.g. 5)" />
+          <input class="input-field" id="newFuel" type="text"
+            data-en-placeholder="Fuel type (e.g. Petrol)"
+            data-ar-placeholder="نوع الوقود (مثل: بنزين)"
+            placeholder="Fuel type (e.g. Petrol)" />
+          <input class="input-field" id="newEmoji" type="text"
+            data-en-placeholder="Car emoji (e.g. 🚙)"
+            data-ar-placeholder="رمز السيارة (مثل: 🚙)"
+            placeholder="Car emoji (e.g. 🚙)" />
+        </div>
+        <div class="admin-actions">
+          <button class="btn-primary" onclick="addCar()" data-en="Add Car" data-ar="إضافة سيارة">Add Car</button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Current Cars -->
+      <div class="admin-car-list">
+        <h3 data-en="CURRENT LISTINGS" data-ar="القائمة الحالية">CURRENT LISTINGS</h3>
+        <div id="adminCarList"></div>
+      </div>
+
+      <div style="margin-top:28px;text-align:center">
+        <button class="btn-secondary" onclick="lockAdmin()" data-en="🔒 Lock Panel" data-ar="🔒 قفل اللوحة">🔒 Lock Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <p>
+      <span data-en="© 2026" data-ar="© 2026">© 2026</span>
+      <strong data-en="Bani Car Rental" data-ar="باني لتأجير السيارات">Bani Car Rental</strong>
+      — <span data-en="University Project Demo" data-ar="مشروع جامعي تجريبي">University Project Demo</span>
+    </p>
+  </footer>
+
+  <!-- ─── Toast ─── -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✅</span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ─── JavaScript ─── -->
+  <script>
+    /* ── State ── */
+    const ADMIN_PASS = 'bani2026';
+    let isArabic = false;
+    let bookingCarId = null;
+
+    const TRANSLATIONS = {
+      bookNow:        { en: 'Book Now',  ar: 'احجز الآن' },
+      seats:          { en: 'Seats',     ar: 'مقاعد' },
+      perDay:         { en: '/ day',     ar: '/ يوم' },
+      delete:         { en: 'Delete',    ar: 'حذف' },
+      noCars:         { en: 'No cars available at the moment.',     ar: 'لا توجد سيارات متاحة حالياً.' },
+      carAdded:       { en: 'Car added successfully!',              ar: 'تمت إضافة السيارة بنجاح!' },
+      carDeleted:     { en: 'Car removed from listings.',           ar: 'تمت إزالة السيارة من القائمة.' },
+      fillFields:     { en: 'Please fill in all fields.',           ar: 'يرجى تعبئة جميع الحقول.' },
+      fillBooking:    { en: 'Please fill in all booking fields.',   ar: 'يرجى تعبئة جميع بيانات الحجز.' },
+      checkDates:     { en: 'Return date must be after pickup.',    ar: 'يجب أن يكون تاريخ الإرجاع بعد الاستلام.' },
+      successBody:    { en: (name, car) => `Thank you, ${name}! Your booking for the ${car} has been confirmed. Our team will contact you shortly.`,
+                        ar: (name, car) => `شكراً، ${name}! تم تأكيد حجزك للسيارة ${car}. سيتصل بك فريقنا قريباً.` },
+    };
+
+    let cars = [
+      { id: 1, name: 'Toyota Camry',   nameAr: 'تويوتا كامري',   type: 'Sedan',   typeAr: 'سيدان',    price: 180, seats: 5, fuel: 'Petrol',   fuelAr: 'بنزين',    emoji: '🚗',  badge: 'Popular',  badgeAr: 'الأكثر طلباً' },
+      { id: 2, name: 'GMC Yukon',       nameAr: 'جي ام سي يوكن',  type: 'SUV',     typeAr: 'دفع رباعي', price: 350, seats: 8, fuel: 'Petrol',   fuelAr: 'بنزين',    emoji: '🚙',  badge: 'Family',   badgeAr: 'عائلي' },
+      { id: 3, name: 'Tesla Model 3',  nameAr: 'تسلا موديل 3',   type: 'Electric', typeAr: 'كهربائية', price: 300, seats: 5, fuel: 'Electric', fuelAr: 'كهربائي',  emoji: '⚡',  badge: 'Eco',      badgeAr: 'صديق البيئة' },
+      { id: 4, name: 'BMW 3 Series',   nameAr: 'بي ام دبليو 3',  type: 'Luxury',  typeAr: 'فاخرة',    price: 420, seats: 5, fuel: 'Petrol',   fuelAr: 'بنزين',    emoji: '🏎️', badge: 'Luxury',   badgeAr: 'فاخرة' },
+      { id: 5, name: 'Hyundai Accent', nameAr: 'هيونداي أكسنت',  type: 'Economy', typeAr: 'اقتصادية', price: 120, seats: 5, fuel: 'Petrol',   fuelAr: 'بنزين',    emoji: '🚘',  badge: 'Budget',   badgeAr: 'اقتصادية' },
+      { id: 6, name: 'Ford F-150',     nameAr: 'فورد F-150',     type: 'Pickup',  typeAr: 'بيك أب',   price: 290, seats: 5, fuel: 'Diesel',   fuelAr: 'ديزل',     emoji: '🛻',  badge: 'Work',     badgeAr: 'عمل' },
+    ];
+
+    let nextId = 10;
+
+    /* ── Helpers ── */
+    function t(key) {
+      const item = TRANSLATIONS[key];
+      return isArabic ? item.ar : item.en;
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.className = 'toast ' + type;
+      document.getElementById('toastIcon').textContent = type === 'success' ? '✅' : '❌';
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    /* ── Car Grid ── */
+    function renderCars() {
+      const grid = document.getElementById('carGrid');
+      document.getElementById('carCount').textContent = cars.length;
+
+      if (cars.length === 0) {
+        grid.innerHTML = `<div class="no-cars"><div class="big-icon">🚫</div><p>${t('nocars') || (isArabic ? 'لا توجد سيارات متاحة حالياً.' : 'No cars available at the moment.')}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = cars.map(car => `
+        <div class="car-card" id="card-${car.id}">
+          <div class="car-badge">${isArabic ? car.badgeAr : car.badge}</div>
+          <div class="car-image-wrap">${car.emoji}</div>
+          <div class="car-body">
+            <div class="car-name">${isArabic ? car.nameAr : car.name}</div>
+            <div class="car-type">${isArabic ? car.typeAr : car.type}</div>
+            <div class="car-specs">
+              <span class="spec"><span class="spec-icon">💺</span>${car.seats} ${t('seats')}</span>
+              <span class="spec"><span class="spec-icon">⛽</span>${isArabic ? car.fuelAr : car.fuel}</span>
+            </div>
+            <div class="car-footer">
+              <div class="car-price">
+                ${isArabic ? '' : 'SAR '}${car.price}<small> ${t('perDay')}${isArabic ? ' ريال' : ''}</small>
+              </div>
+              <button class="btn-book" onclick="openBooking(${car.id})">${t('bookNow')}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── Admin Car List ── */
+    function renderAdminList() {
+      const list = document.getElementById('adminCarList');
+      if (cars.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:14px">${isArabic ? 'القائمة فارغة.' : 'No cars listed.'}</p>`;
+        return;
+      }
+      list.innerHTML = cars.map(car => `
+        <div class="admin-car-row" id="admin-row-${car.id}">
+          <div class="admin-car-info">
+            <span class="admin-car-emoji">${car.emoji}</span>
+            <div>
+              <div class="admin-car-name">${isArabic ? car.nameAr : car.name}</div>
+              <div class="admin-car-meta">${isArabic ? car.typeAr : car.type} · ${isArabic ? '' : 'SAR '}${car.price}${isArabic ? ' ريال' : ''} ${t('perDay')}</div>
+            </div>
+          </div>
+          <button class="btn-delete" onclick="deleteCar(${car.id})">${t('delete')}</button>
+        </div>
+      `).join('');
+    }
+
+    /* ── Add Car ── */
+    function addCar() {
+      const name  = document.getElementById('newName').value.trim();
+      const type  = document.getElementById('newType').value.trim();
+      const price = parseInt(document.getElementById('newPrice').value);
+      const seats = parseInt(document.getElementById('newSeats').value);
+      const fuel  = document.getElementById('newFuel').value.trim();
+      const emoji = document.getElementById('newEmoji').value.trim() || '🚗';
+
+      if (!name || !type || !price || !seats || !fuel) {
+        showToast(t('fillFields'), 'error');
+        return;
+      }
+
+      cars.push({
+        id: nextId++,
+        name, nameAr: name,
+        type, typeAr: type,
+        price, seats,
+        fuel, fuelAr: fuel,
+        emoji,
+        badge: 'New', badgeAr: 'جديد'
+      });
+
+      ['newName','newType','newPrice','newSeats','newFuel','newEmoji'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      renderCars();
+      renderAdminList();
+      showToast(t('carAdded'));
+    }
+
+    /* ── Delete Car ── */
+    function deleteCar(id) {
+      cars = cars.filter(c => c.id !== id);
+      renderCars();
+      renderAdminList();
+      showToast(t('carDeleted'));
+    }
+
+    /* ── Admin Lock / Unlock ── */
+    function unlockAdmin() {
+      const input = document.getElementById('adminPassword');
+      if (input.value === ADMIN_PASS) {
+        document.getElementById('adminLock').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderAdminList();
+        input.value = '';
+        document.getElementById('wrongPass').style.display = 'none';
+      } else {
+        document.getElementById('wrongPass').style.display = 'block';
+        document.getElementById('passwordRow').classList.add('shake');
+        setTimeout(() => document.getElementById('passwordRow').classList.remove('shake'), 500);
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function lockAdmin() {
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('adminLock').style.display = 'block';
+    }
+
+    /* ── Booking Modal ── */
+    function openBooking(id) {
+      bookingCarId = id;
+      const car = cars.find(c => c.id === id);
+      document.getElementById('modalCarName').textContent = isArabic ? car.nameAr : car.name;
+      document.getElementById('bookingForm').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('bookName').value = '';
+      document.getElementById('bookPhone').value = '';
+      document.getElementById('bookDate').value = '';
+      document.getElementById('bookReturn').value = '';
+      document.getElementById('bookingModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function confirmBooking() {
+      const name    = document.getElementById('bookName').value.trim();
+      const phone   = document.getElementById('bookPhone').value.trim();
+      const pickup  = document.getElementById('bookDate').value;
+      const ret     = document.getElementById('bookReturn').value;
+
+      if (!name || !phone || !pickup || !ret) {
+        showToast(t('fillBooking'), 'error');
+        return;
+      }
+
+      if (new Date(ret) <= new Date(pickup)) {
+        showToast(t('checkDates'), 'error');
+        return;
+      }
+
+      const car = cars.find(c => c.id === bookingCarId);
+      const carLabel = isArabic ? car.nameAr : car.name;
+      const fn = isArabic ? TRANSLATIONS.successBody.ar : TRANSLATIONS.successBody.en;
+
+      document.getElementById('bookingForm').style.display = 'none';
+      const successDiv = document.getElementById('successMsg');
+      successDiv.style.display = 'block';
+      document.getElementById('successText').textContent = fn(name, carLabel);
+      applyLang(successDiv);
+    }
+
+    /* ── Language Toggle ── */
+    function toggleLang() {
+      isArabic = !isArabic;
+      document.documentElement.lang = isArabic ? 'ar' : 'en';
+      document.documentElement.dir  = isArabic ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ar', isArabic);
+      document.getElementById('langLabel').textContent = isArabic ? 'English' : 'العربية';
+      applyLang(document.body);
+      renderCars();
+      if (document.getElementById('adminPanel').style.display === 'block') {
+        renderAdminList();
+      }
+      updatePlaceholders(document.body);
+    }
+
+    function applyLang(root) {
+      const attr = isArabic ? 'data-ar' : 'data-en';
+      root.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(attr) || el.textContent;
+      });
+    }
+
+    function updatePlaceholders(root) {
+      root.querySelectorAll('[data-en-placeholder]').forEach(el => {
+        el.placeholder = isArabic
+          ? el.getAttribute('data-ar-placeholder')
+          : el.getAttribute('data-en-placeholder');
+      });
+    }
+
+    /* ── Init ── */
+    renderCars();
+    applyLang(document.body);
+  </script>
+</body>
+</html>
