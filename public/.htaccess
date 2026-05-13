@@ -1,0 +1,28 @@
+# ============================================================
+# Apache URL Rewriting — routes all requests through index.php
+# Ch. 1-2: Enables clean URL request-response cycle
+# ============================================================
+
+Options -Indexes
+RewriteEngine On
+
+# Serve existing files (CSS, JS, images) directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything else to front controller
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security: prevent access to sensitive file types
+<FilesMatch "\.(sql|log|env|ini|sh|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Ch. 16: Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
