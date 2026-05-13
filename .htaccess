@@ -1,0 +1,12 @@
+# Deny direct access to everything outside /public
+# Ch. 16: Security — keep config/models/controllers private
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?!public/).*$ public/index.php [QSA,L]
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "\.(sql|env|log|ini|sh|bak|php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
